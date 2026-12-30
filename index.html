@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hostel Laundry | Smart Booking</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="shell">
+<header><div class="brand">◉ HOSTEL LAUNDRY</div><div id="userbar"></div></header>
+<section id="auth" class="panel auth">
+<p class="eyebrow">SMART LAUNDRY SCHEDULING</p><h1>Skip the queue.<br><em>Book your wash.</em></h1>
+<p class="muted">Choose an available machine and time slot. Each wash takes 45 minutes.</p>
+<div class="tabs"><button class="active" data-tab="login">Sign in</button><button data-tab="register">Create account</button></div>
+<form id="authform"><label>Student / Worker ID<input id="accountId" required placeholder="Enter your ID" autocomplete="username"></label><label>Password<input id="password" required type="password" placeholder="Enter password" autocomplete="current-password"></label><button class="primary" type="submit">Continue →</button></form>
+<small>Demo student: STU1001 / student123 · Worker: worker / worker123 · Admin: admin / admin123</small>
+</section>
+<section id="student" hidden>
+<div class="welcome"><div><p class="eyebrow">YOUR LAUNDRY, ON YOUR TIME</p><h1 id="greeting">Hello.</h1><p class="muted">Book a 45-minute wash slot. Please check in within 10 minutes of your slot.</p></div><div class="pill">● Local availability</div></div>
+<div id="machines" class="machines"></div>
+<div class="panel"><div class="sectionhead"><div><p class="eyebrow">RESERVATIONS</p><h2>Book a slot</h2></div><label class="datebox">Date<input id="date" type="date"></label></div>
+<div class="legend"><span>● Available</span><span>● Booked</span><span>● Your booking</span><span>● Past / closed</span></div><div id="slots" class="slotwrap"></div><p class="hint">One booking per machine and time. Maximum 2 active bookings per student.</p></div>
+<div id="confirmation" class="confirmation" hidden aria-live="polite"></div>
+<div class="panel"><p class="eyebrow">YOUR ACTIVITY</p><h2>My bookings</h2><div id="mybookings"></div></div>
+</section>
+<section id="worker" hidden>
+<div class="welcome"><div><p class="eyebrow">OPERATIONS CONSOLE</p><h1>Laundry floor.</h1><p class="muted">View bookings and coordinate machine operations.</p></div><div class="pill">● Worker access</div></div>
+<div class="stats" id="stats"></div>
+<div class="panel"><div class="sectionhead"><div><p class="eyebrow">DAILY WORK QUEUE</p><h2>Booked slots</h2></div><label class="datebox">Date<input id="workerDate" type="date"></label></div><div id="worklist"></div></div>
+<div class="panel"><p class="eyebrow">MACHINE STATUS</p><h2>Live machine board</h2><div id="workmachines" class="machines"></div></div>
+</section>
+</main><div id="toast" role="status"></div><script src="app.js"></script>
+</body></html>
